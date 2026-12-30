@@ -236,3 +236,112 @@ finalBtn.addEventListener("click", () => {
   // Show heartfelt message with fade-in
   finalMessage.classList.add("visible");
 });
+
+// ------------------------------------------------------------
+// New Year 2027 Note — time-locked to IST Jan 1 12:00 AM – Jan 3 11:59 PM
+// IST = UTC+5:30
+// Window: 2027-01-01 00:00:00 IST  →  2026-12-31 18:30:00 UTC
+//         2027-01-03 23:59:59 IST  →  2027-01-03 18:29:59 UTC
+// ------------------------------------------------------------
+(function initNewYearNote() {
+  const section   = document.getElementById("newyear");
+  const envelope  = document.getElementById("newyear-envelope");
+  const note      = document.getElementById("newyear-note");
+  const openBtn   = document.getElementById("open-newyear-btn");
+
+  if (!section || !envelope || !note || !openBtn) return;
+
+  // Define the unlock window in UTC (IST - 5h30m)
+  const UNLOCK_UTC  = new Date("2026-12-31T18:30:00Z"); // 2027 Jan 1 00:00 IST
+  const LOCK_UTC    = new Date("2027-01-03T18:30:00Z"); // 2027 Jan 3 23:59:59 IST ≈ Jan 3 18:29:59 UTC (use end of Jan 4 00:00 IST for inclusive Jan 3)
+
+  function isWithinWindow() {
+    const now = new Date();
+    return now >= UNLOCK_UTC && now < LOCK_UTC;
+  }
+
+  function checkAndReveal() {
+    if (isWithinWindow()) {
+      section.style.display = "";
+      // Trigger IntersectionObserver for the reveal animation
+      const revealEl = section.querySelector(".reveal");
+      if (revealEl) observer.observe(revealEl);
+    } else {
+      section.style.display = "none";
+    }
+  }
+
+  // Open envelope → reveal note with confetti
+  openBtn.addEventListener("click", () => {
+    envelope.style.display = "none";
+    note.style.display = "";
+    // Tiny confetti burst for the note reveal
+    launchConfetti();
+    // Scroll the note into comfortable view
+    note.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // --- Countdown ticker ---
+  const countdownEl  = document.getElementById("newyear-countdown");
+  const cdDays       = document.getElementById("cd-days");
+  const cdHours      = document.getElementById("cd-hours");
+  const cdMins       = document.getElementById("cd-mins");
+  const cdSecs       = document.getElementById("cd-secs");
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function updateCountdown() {
+    const now  = new Date();
+    const diff = UNLOCK_UTC - now;
+
+    if (diff <= 0) {
+      // Time's up — hide countdown, trigger reveal
+      if (countdownEl) countdownEl.style.display = "none";
+      checkAndReveal();
+      return;
+    }
+
+    const totalSecs = Math.floor(diff / 1000);
+    const secs  = totalSecs % 60;
+    const mins  = Math.floor(totalSecs / 60) % 60;
+    const hours = Math.floor(totalSecs / 3600) % 24;
+    const days  = Math.floor(totalSecs / 86400);
+
+    if (cdDays)  cdDays.textContent  = pad(days);
+    if (cdHours) cdHours.textContent = pad(hours);
+    if (cdMins)  cdMins.textContent  = pad(mins);
+    if (cdSecs)  cdSecs.textContent  = pad(secs);
+  }
+
+  function checkAndReveal() {
+    const now = new Date();
+
+    if (now < UNLOCK_UTC) {
+      // Before window — show countdown, hide envelope & note
+      section.style.display = "";
+      if (countdownEl) countdownEl.style.display = "";
+      envelope.style.display = "none";
+      note.style.display = "none";
+    } else if (isWithinWindow()) {
+      // Inside window — hide countdown, show envelope
+      if (countdownEl) countdownEl.style.display = "none";
+      envelope.style.display = "";
+      note.style.display = "none";
+      section.style.display = "";
+      const revealEl = section.querySelector(".reveal");
+      if (revealEl) observer.observe(revealEl);
+    } else {
+      // After window — hide everything
+      section.style.display = "none";
+    }
+  }
+
+  // Check on load
+  checkAndReveal();
+
+  // Tick every second for the countdown
+  setInterval(() => {
+    updateCountdown();
+    checkAndReveal();
+  }, 1000);
+})();

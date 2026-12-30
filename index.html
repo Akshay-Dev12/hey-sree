@@ -35,6 +35,84 @@
   </header>
 
   <main>
+    <!-- New Year 2027 Note Section (always visible, time-locked content) -->
+    <section id="newyear" class="section newyear-section">
+      <div class="glass-card newyear-card reveal">
+
+        <!-- Countdown shown BEFORE unlock window -->
+        <div id="newyear-countdown" style="display:none;">
+          <div class="countdown-icon">🎁</div>
+          <h2 class="countdown-title">A Special Note for You</h2>
+          <p class="countdown-hint">This note will unlock on <strong>Jan 1, 2027 at 12:00 AM IST</strong> 🌙</p>
+          <div class="countdown-timer">
+            <div class="countdown-box">
+              <span id="cd-days">00</span>
+              <label>Days</label>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-hours">00</span>
+              <label>Hours</label>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-mins">00</span>
+              <label>Minutes</label>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-box">
+              <span id="cd-secs">00</span>
+              <label>Seconds</label>
+            </div>
+          </div>
+          <p class="countdown-footer">Come back when the countdown hits zero 🥂</p>
+        </div>
+
+        <div class="newyear-envelope" id="newyear-envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="envelope-icon">💌</span>
+            <p class="envelope-hint">A note just for you…</p>
+            <button class="primary-btn" id="open-newyear-btn">Open Note</button>
+          </div>
+        </div>
+        <div class="newyear-note" id="newyear-note" style="display:none;">
+          <div class="newyear-fireworks">🎆 🎇 🎆</div>
+          <h2 class="newyear-heading">Happy New Year, <span class="highlight">Sree</span>! 🎉</h2>
+          <div class="newyear-text">
+            <p>
+              So, how was 2026?
+            </p>
+            <p>
+              I would say it was quite a challenging year for our friendship, filled with ups and downs. But slowly, step by step, we managed to overcome a lot of things and move forward.
+            </p>
+            <p>
+              Anyway, let's leave those things behind and look forward to 2027. 🌅
+            </p>
+            <p>
+              I really hope you achieve that dream you've been postponing for so long. May this year bring you lots of happiness, new experiences and opportunities.
+            </p>
+            <p>
+              And hopefully, just like we always talked about, we get to celebrate Christmas 🎁 together in a different city next year. I hope you find a manager or mentor who truly values your efforts, understands you, and supports your growth. 🪄
+            </p>
+            <p>
+              No matter how many ups and downs we go through, I hope the love and affection we have for each other never fade away.
+            </p>
+            <p>
+              A special mention to the car! 🚗 Such a wonderful gift.
+            </p>
+            <p>
+              Here's to more memories, more adventures, fewer fights (hopefully!), and a beautiful 2027. ✨
+            </p>
+            <p class="newyear-sign">
+              Happy New Year! ❤️<br/>
+              <span class="signature">— Aksh</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Photo Gallery Section -->
     <section id="gallery" class="section gallery-section">
       <div class="section-header">

@@ -271,8 +271,12 @@ finalBtn.addEventListener("click", () => {
     }
   }
 
+  // Track whether the note has been opened
+  let noteOpened = false;
+
   // Open envelope → reveal note with confetti
   openBtn.addEventListener("click", () => {
+    noteOpened = true;
     envelope.style.display = "none";
     note.style.display = "";
     // Tiny confetti burst for the note reveal
@@ -323,11 +327,13 @@ finalBtn.addEventListener("click", () => {
       envelope.style.display = "none";
       note.style.display = "none";
     } else if (isWithinWindow()) {
-      // Inside window — hide countdown, show envelope
+      // Inside window — hide countdown, show envelope (or keep note if already opened)
       if (countdownEl) countdownEl.style.display = "none";
-      envelope.style.display = "";
-      note.style.display = "none";
       section.style.display = "";
+      if (!noteOpened) {
+        envelope.style.display = "";
+        note.style.display = "none";
+      }
       const revealEl = section.querySelector(".reveal");
       if (revealEl) observer.observe(revealEl);
     } else {
